@@ -25,6 +25,7 @@ No code. Nothing here runs, connects or sends.
 | `vectors/vectors.json` | fixed inputs and the exact outputs: envelopes, results, token, registration, the checks before signing, the mesh road |
 | `vectors/mcc3-vectors.json` | mcc3: keys, commands, results, mesh requests and responses, forwards and their results, a guest forward with the guest key derived from the command key, alive, and the refusals, byte for byte |
 | `vectors/key-backup-vectors.json` | a sealed key backup file and how it opens |
+| `vectors/history-vectors.json` | the command server's sealed history (W-65): records, requests, answers in chunks, the thinning at each tier edge, refusals |
 | `vectors/malive-vectors.json` | lou-21: the signed announce of a node without Wi-Fi, the `mcc/seen` forwards an Observer node publishes for it, the packets between nodes (state, ack, direct report, path ack) and a guest forward with its result, with their keys, opened fields and refusals. Written by the firmware's `scripts/malive-vectors.py` and copied here unchanged |
 | `MANIFEST.sha256` | SHA-256 of every data and vector file; consumers pin against it |
 
@@ -35,7 +36,8 @@ of them is on any node.
 
 - [mccontrol-cli](https://github.com/sweden-mesh/mccontrol-cli): the Python CLI and terminal
   interfaces. It is the reference implementation: `python -m mccontrol.webexport --out <this
-  clone>` writes `data/`, `vectors/vectors.json` and `vectors/mcc3-vectors.json` from its code.
+  clone>` writes `data/`, `vectors/vectors.json`, `vectors/mcc3-vectors.json` and
+  `vectors/history-vectors.json` from its code.
 - [mccontrol-web](https://github.com/sweden-mesh/mccontrol-web): the same tool in the browser,
   written in JavaScript; its tests run against these vectors.
 - mccontrol-spec (this repository): the contract between the two.

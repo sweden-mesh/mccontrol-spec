@@ -21,6 +21,8 @@ upper-case hex characters. The owner's **command key** is the Ed25519 key the no
 | `mcc/ping/<KEY>` | that node only | nobody (the broker answers `pong` on `mcc/cmd/<KEY>`) | 1 | no | `ping\|<8 hex>` |
 | `mcc/seen/<KEY>` | that Observer node only (lou-21) | nobody: the command server reads it | 1 | no | a signed announce the Observer heard, kind `0x53` |
 | `mcc/node/<KEY>` | the command server only | anyone, `mcc/node/+` allowed | 1 | **yes** | the shared node store's entry for that node, kind `0x4E` |
+| `mcc/hist/<RID>` | any token login | nobody: the command server answers | 1 | no | a history request, kind `0x51` (W-65) |
+| `mcc/h/<RID>` | the command server only | an exact `RID` only; delivered to the asking client only | 1 | no | a history chunk, kind `0x48` (W-65) |
 
 - `RID`, the reply id: 16 random bytes drawn by mccontrol once per broker session, written as 32
   upper-case hex. It travels only inside sealed commands.
@@ -541,6 +543,99 @@ publishes an empty retained message (the server's copy is gone), and stops readi
 
 The merged book is written under the new key's ID; the old one is left to expire (180 days).
 
+## History (`mcc/hist/<RID>`, `mcc/h/<RID>`; from the command server, W-65)
+
+The command server keeps, per node key, what arrived for it, unread: each alive message and each
+newer announce, with the time it arrived by the server's clock. mccontrol fetches it over MQTT and
+opens each record with the keys it already has, as it would the live message, so a battery curve
+(and the boots and uptime) can be drawn back over months. Nothing is sent on the air and no
+firmware changes. `vectors/history-vectors.json` holds the byte-for-byte examples; the constants
+are `mcc3_history` in `data/protocol.json`.
+
+**There is no opt-out.** Every node's history is kept. The server learns only the key, the kind and
+the arrival time, which anyone subscribed to `mcc/alive/+` can record too; it holds no key and opens
+nothing.
+
+### The record
+
+194 bytes:
+
+| offset | size | field |
+|---|---|---|
+| 0 | 4 | arrival, Unix seconds by the server's clock |
+| 4 | 1 | kind: `0x41` (`A`) alive, `0x4D` (`M`) announce, `0x4F` (`O`) offline |
+| 5 | 189 | `A`: the alive message's 189 bytes as published; `M`: the signed announce's bytes 1..164 (byte 0, the key's first byte, is left out), then 25 zeros; `O`: 189 zeros |
+
+What is recorded:
+
+- `A`: each alive the node publishes itself on `mcc/alive/<KEY>`, never the retained copy the
+  broker checks again when a reader subscribes.
+- `O`: each empty alive (the node's will, or an empty publish): the node went offline.
+- `M`: each announce that replaces the stored one in `mcc/node/<KEY>` by a higher (boot,
+  sequence): once, however many Observers report it.
+
+A reader opens `A` with `K_alive` and `M` (byte 0 made again from the key) with the owner tag, the
+node's signature and `K_malive`, exactly as the live message. One that does not open is another
+owner's node (or altered) and is dropped silently.
+
+### Request
+
+The client subscribes to the exact `mcc/h/<RID>` first, then publishes, not retained, on
+`mcc/hist/<RID>` (a token login; `RID` 32 upper-case hex, drawn as for `mcc/r/<RID>`):
+
+```
+b64url( 'Q' (0x51) ‖ start (u32) ‖ count (u8, 1..32) ‖ count × node key (32) )
+```
+
+6 + 32·count bytes, at most 1030. It asks for the records that arrived at or after `start`; a client
+that caches asks from its newest cached arrival + 1.
+
+### Answer
+
+The server answers on `mcc/h/<RID>`, not retained, to the asking client's id only: a second client
+subscribed to the same topic receives nothing. Each chunk:
+
+```
+b64url( 'H' (0x48) ‖ chunk number (u16, from 0) ‖ flags (u8) ‖ node key (32) ‖ n × record )
+flags: bit 0 the last chunk; bit 1 cut short by a cap (set with bit 0)
+```
+
+- n is 0..62, so a chunk is at most 36 + 62·194 = 12 064 bytes, 16 086 characters: with its topic
+  and header the MQTT packet stays under Mosquitto's `max_packet_size 16384`.
+- A chunk holds one key's records, oldest first; keys come in the request's order. A key with no
+  record has no chunk.
+- At most 512 chunks an answer (about 8 MB, inside Mosquitto's default queue of 1000 messages),
+  and a chunk goes only while the login's answer text in the last hour stays within 16 MiB. The
+  last chunk sent is then flagged cut; the client asks again, per key, from after the last record
+  it got.
+- No record at all, or no budget left: one chunk, flagged last (and cut when it is the budget),
+  with a zero key and no record.
+- A malformed request, or one over 60 requests an hour, is refused at publish and gets no answer.
+
+### What is kept
+
+The server thins each key's file at least once a day (a share of the keys at each hourly sweep), so
+a record may outlive its tier by up to a day. By age = now − arrival:
+
+| age | kept |
+|---|---|
+| under 7 days | every record |
+| 7 to 90 days | the first `A` and the first `O` of each hour (arrival // 3600) |
+| 90 to 400 days | the first `A` and the first `O` of each 6 hours (arrival // 21600) |
+| under 400 days | every `M` |
+| 400 days or more | nothing; a key with no record left loses its file |
+
+"The first" is: a record is dropped when the last kept record of the same kind, in file order, falls
+in the same bucket. A node at the default 15 minutes holds about 4 400 records, 860 kB.
+
+### Limits
+
+- At most 32 keys a request, 60 requests and 16 MiB of answer text an hour per login, 512 chunks
+  an answer.
+- At most 50 000 keys stored; a new key past that is not recorded.
+- lou-20 nodes send no battery (byte 31 is 0); their boots and uptime are still recorded. Announces
+  start with lou-21.
+
 ## What the vectors hold
 
 `vectors/mcc3-vectors.json`, made from fixed seeds (counting bytes; on no node) and fixed nonces:
@@ -559,6 +654,19 @@ The merged book is written under the new key's ID; the old one is left to expire
 | `alive` | four alive messages and their opened fields, one with a battery |
 | `refusals` | a bit flipped in each region of each message, flags that are refused, the wrong node, the wrong owner, the wrong road in the signature, a replay, a forward's body, route, path and target rules, with the outcome |
 | `not_built` | commands a sender must refuse before signing |
+
+`vectors/history-vectors.json` (W-65), from the same seeds:
+
+| section | what |
+|---|---|
+| `constants` | topics, kinds, sizes, flags, the tiers and the caps (as `mcc3_history`) |
+| `keys` | the command key, the node, a second node, `K_alive` and `K_malive` of the node |
+| `records` | R1 the `alive` vector "battery 3920 mV", R2 the firmware's announce A1 (`malive-vectors.json`), R3 an offline mark: the published bytes, the record, the opened fields |
+| `topics` | the request and reply topics for the vectors' `RID` |
+| `requests` | one key from the start; two keys since an arrival |
+| `answers` | the stored records and the chunks: a key with none, a start after a record, nothing (the empty last chunk), 63 records in two chunks (62 and 1), and cut by a budget (`budget`) or a chunk limit (`max_chunks`) |
+| `thinning` | records at each tier edge, by age, and whether the sweep keeps each |
+| `refusals` | requests, chunks and records that are not of the format, with the outcome |
 
 ## lou-20: the settings' names, and a clock step over the mesh
 
