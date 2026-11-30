@@ -412,7 +412,7 @@ seal; the rest is someone else's. The Observers in an entry are the relays that 
 | 25 | 1 | `cmd.mesh`: 0 off, 1 on, 2 auto |
 | 26 | 4 | command-key fingerprint: its first 4 bytes |
 | 30 | 1 | key set via: 0 USB, 1 admin login |
-| 31 | 1 | reserved, 0 |
+| 31 | 1 | battery (lou-21): 2500 + 20 × b mV; 0 no reading (and every node before lou-21), 255 at 7.6 V or more, under 2520 mV as 1 |
 | 32 | 1 + n | firmware version, n ≤ 31 |
 | … | 1 + n | region home, lower case, n ≤ 29, 0 when none |
 | … | 1 + n | node name, n ≤ 32 |

@@ -625,7 +625,7 @@ Always **189 bytes, 252 characters**, whatever it says. The sealed part, zero-pa
 | 25 | 1 | `cmd.mesh`: 0 off, 1 on, 2 auto |
 | 26 | 4 | command-key fingerprint: the key's first 4 bytes |
 | 30 | 1 | how the command key was set: 0 local console, 1 a remote admin login, 2 `rekey` |
-| 31 | 1 | reserved, 0 |
+| 31 | 1 | battery (lou-21): 2500 + 20 × b mV; 0 no reading (and every node before lou-21), 255 at 7.6 V or more, under 2520 mV as 1 |
 | 32 | 1 + n | firmware version: length, then n ≤ 31 bytes |
 | … | 1 + n | region home, in lower case: length, then n ≤ 29 bytes. Length 0 when there is none |
 | … | 1 + n | node name: length, then n ≤ 32 bytes |
