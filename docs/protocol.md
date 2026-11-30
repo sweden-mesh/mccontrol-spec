@@ -472,6 +472,10 @@ are kept in RAM, so a restart resets them.
 - **2 transmit commands in any 3600 s**, on a separate count. A transmit command is one that
   starts with `trigger`: it makes the node originate a test on the air. A transmit command
   spends only this count. Any other command spends only the first.
+- **1 remote advert in any 1800 s** (lou-21): `advert` (the flood advert) or `advert.zerohop`,
+  exactly, whichever road. A second inside the 1800 s is answered `rate-limited`, with the reply
+  `Err - one remote advert per 30 minutes: the next in N min`. It spends the first count too.
+  The 1800 s run on the node's uptime, not its clock, and a restart allows one more.
 - A refused command spends nothing.
 
 ### 9.2 Airtime of answers over the mesh
@@ -905,7 +909,7 @@ Anything else is answered `not-allowed`.
 | `erase`, `start`, `poweroff`, `shutdown`, `set bootloader.ver` | destructive, or no way back |
 | `set lat`, `set lon`, `get lat`, `get lon`, `set role`, `set repeat` | position and role. `set repeat off` would let a leaked key silence a region |
 | `set freq`, `set radio`, `set tx`, `set extra.sf`, `set dutycycle`, `tempradio` | the radio: a wrong value takes the node off the mesh |
-| `advert`, `alert`, `set advert.interval`, `set flood.advert.interval` | transmissions and airtime |
+| `alert`, `set advert.interval`, `set flood.advert.interval` | transmissions and airtime. Up to lou-20 `advert` too; from lou-21 exactly `advert` and `advert.zerohop` are admitted, one per 30 minutes (section 9.1) |
 | `time` | it steps the clock that judges expiry (the mesh road's exception: 10.2) |
 | `log`, `stats-core`, `stats-packets`, `stats-radio`, `stats-radio-diag` | local console only |
 
@@ -917,7 +921,8 @@ Secret prefixes: `get prv`, `set prv`, `get password`, `set password`, `get gues
 Admitted verbs, as families (boundary rule): `set`, `get`, `region`, `trigger test`,
 `trigger private`, `neighbor.remove`, `sensor`, `gps`, `powersaving`, `clock`, `rekey`.
 Admitted exactly, with nothing after: `ver`, `reboot`, `clkreboot`, `neighbors`, `board`,
-`memory`, `clear stats`, `ota check`, `ota update`, `cmd ping`.
+`memory`, `clear stats`, `ota check`, `ota update`, `cmd ping`, and from lou-21 `advert` and
+`advert.zerohop`.
 
 A verb that a firmware adds later does not travel until it is added to the list.
 
