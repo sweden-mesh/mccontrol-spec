@@ -525,8 +525,8 @@ is never queued. A sender SHOULD send one command to a node and wait for its res
 
 A node with an MQTT connection has network time. The expiry is always judged against the
 node's clock: `expired` when the expiry has passed, `expiry-too-far` when it is more than
-3600 s ahead. A clock that reads 0 refuses every command as `no-clock`. `time` is denied on
-this road.
+3600 s ahead. A clock that reads 0 refuses every command as `no-clock`. Up to lou-20 `time` is
+denied on this road; from lou-21 a whole `time <epoch>` is admitted under the rule of 10.2.
 
 ### 10.2 On the mesh road
 
@@ -543,9 +543,10 @@ A node without a network has no time source.
   signed expiry, and at most 3600 s before it. If the expiry is before that time the result is
   `expired`. If it is more than 3600 s after, the result is `expiry-too-far`. The node's clock
   is not consulted. The counter still refuses a replay.
-- The node moves its clock **forward only**. A `time` that is not later than the node's clock
-  is answered with code 0 and an error text, and changes nothing. A clock that is ahead
-  cannot be mended remotely.
+- Up to lou-20 the node moves its clock **forward only**: a `time` that is not later than the
+  node's clock is answered with code 0 and an error text and changes nothing, and a clock that
+  is ahead cannot be mended remotely. From lou-21 the node sets its clock to the time either
+  way, on both roads (operator 2026-11-30), and answers `OK - clock back N s` or `forward`.
 
 An owner's tool signs "now" and an expiry a few minutes later, which passes on a node that is
 years behind.
@@ -910,7 +911,7 @@ Anything else is answered `not-allowed`.
 | `set lat`, `set lon`, `get lat`, `get lon`, `set role`, `set repeat` | position and role. `set repeat off` would let a leaked key silence a region |
 | `set freq`, `set radio`, `set tx`, `set extra.sf`, `set dutycycle`, `tempradio` | the radio: a wrong value takes the node off the mesh |
 | `alert`, `set advert.interval`, `set flood.advert.interval` | transmissions and airtime. Up to lou-20 `advert` too; from lou-21 exactly `advert` and `advert.zerohop` are admitted, one per 30 minutes (section 9.1) |
-| `time` | it steps the clock that judges expiry (the mesh road's exception: 10.2) |
+| `time` | it steps the clock that judges expiry (a whole `time <epoch>` is the exception: 10.2, the mesh road from lou-20, both roads from lou-21) |
 | `log`, `stats-core`, `stats-packets`, `stats-radio`, `stats-radio-diag` | local console only |
 
 Secret prefixes: `get prv`, `set prv`, `get password`, `set password`, `get guest.password`,
@@ -919,7 +920,8 @@ Secret prefixes: `get prv`, `set prv`, `get password`, `set password`, `get gues
 `get tls`, `set tls`.
 
 Admitted verbs, as families (boundary rule): `set`, `get`, `region`, `trigger test`,
-`trigger private`, `neighbor.remove`, `sensor`, `gps`, `powersaving`, `clock`, `rekey`.
+`trigger private`, `neighbor.remove`, `sensor`, `gps`, `powersaving`, `clock`, `rekey`, and from
+lou-21 `filter` (the forwarding filter).
 Admitted exactly, with nothing after: `ver`, `reboot`, `clkreboot`, `neighbors`, `board`,
 `memory`, `clear stats`, `ota check`, `ota update`, `cmd ping`, and from lou-21 `advert` and
 `advert.zerohop`.
@@ -1758,11 +1760,12 @@ alone cannot pin; they must be tested against the rules of the section named.
     from inside the command, at QoS 1 and not retained.
 24. Judge the expiry as in section 10: both bounds on MQTT; skipped on the mesh road while the
     clock was never set; `time <epoch>` judged against the command's own expiry.
-25. Never move the clock backwards on a remote command.
+25. Move the clock on a remote command only by a whole `time <epoch>` under 10.2 (lou-20:
+    forward only; lou-21: either way).
 26. Enforce the deny list of section 14, and never run a plane command with local privilege.
     Keep the private key, an erase and the command key out of the plane's reach by both gates.
 27. Admit the repair commands of 14.3 on the mesh road only, and `time <epoch>` on the mesh
-    road only.
+    road (lou-20) or on both roads (lou-21).
 28. Enforce 50 commands in any 3600 s, and 2 transmit commands in any 3600 s if the node has
     a transmit command.
 29. Use the result codes of 8.3 with their numbers.
@@ -1914,27 +1917,15 @@ from it or from each other.
 
 | subject | the firmware (lou-21 branch) | the other source |
 |---|---|---|
-| How the command key was set, alive byte 30 | 0, 1 or 2; 2 is `rekey` | `docs/wire-format-mcc3.md` lists 0 and 1 only |
-| `rekey` | implemented on both roads | `docs/wire-format-mcc3.md` does not describe it |
-| Alive flags bit 0 | reserved, never set | `docs/wire-format-mcc3.md` describes it as lou-20 does; the vector `V5` has it set |
-| Reply length in a mesh response | at most 125 bytes in a datagram; at most 119 less the path bytes in a path return | `docs/wire-format-mcc3.md` gives 125 only |
-| `time <epoch>` on the mesh road | the time must also be at least 1735689600, or the command is an ordinary denied `time` | `docs/wire-format-mcc3.md` and `data/denylist.json` give ten digits and the expiry rule, without that floor |
-| A forward's body | one whole `0xC2` request, 132 bytes | the reference tool's `seal_forward` and `open_forward` also take a `0xC1` body of 74 to 132 bytes, as lou-20 did; `data/protocol.json` keeps `min_body` 74 and both sub-types, with a `body_subtypes_from` note |
 | Old setting names | `mqtt.cmd…` is unknown; the deny list and the mesh allowance name `cmd…` only | `data/denylist.json` lists both the old and the new names, for older nodes |
 | Characters of a command | any well-formed UTF-8 above `0x7F` | the reference tool also refuses characters that Unicode does not class as printable. The sender is stricter than the node |
-| "Its own topic" as a check on MQTT | none beyond the topic prefix; the node's key in the signed bytes and in `K_cmd` binds the command to the node | `docs/wire-format-mcc3.md` lists it as a step |
-| The 2 transmit commands an hour | enforced | `docs/wire-format-mcc3.md` does not mention it |
-| Text for result code 14 | a deny list | `data/results.json` says "allowlist" |
-| The mesh road's constants | sub-type `0xC2`, command 57 bytes | the `mesh` block of `data/protocol.json` describes the older `0xC1` request (59 bytes); the `0xC2` constants are in the vectors' `constants` |
-| Firmware table | lou-21 exists as a branch | `data/firmware.json` ends at lou-20 |
 
-Three vectors show a layout with inputs that a lou-21 node would not produce. They are correct
-as bytes:
-
-- `V4 to V3` carries a node clock of 1715770351. A node writes 0 for a clock below 1735689600.
-- `the longest: 57 bytes` uses the command `set mqtt.cmd on …`, a name from before lou-20.
-- `F1 …` carries `V3z` as its body, which is sealed for the relay of that example and not for
-  its target (section 17.6).
+The `mesh` block of `data/protocol.json` is the lou-19 road (`0xC1`, 59 bytes), which the tools
+still speak to older nodes; it says so, and the `0xC2` constants are in the vectors' `constants`.
+The vectors were brought in line with what a lou-21 node produces in mccontrol-spec after v0.6.1
+(L21-E8): `V4 to V3` carries a set clock, `the longest` uses `set cmd on`, F1 and F2 carry
+requests sealed for their target, the alive flags have bit 0 clear, and no vector carries a real
+node's name.
 
 ## 21. History
 

@@ -97,13 +97,24 @@ command is 1..160 bytes of printable UTF-8 with no `|` and no control character 
 as v1), so trailing zeros are padding.
 
 The node, in order: a retained message is dropped; `pong|` is the ping; plane on and a command
-key set (else `no-owner-key`); its own topic; b64url of 182 or 278 bytes with kind `0x43` (else
+key set (else `no-owner-key`); b64url of 182 or 278 bytes with kind `0x43` (else
 `bad-fields`); flags 0 (else `bad-version`); the AEAD opens under `K_cmd` (else `sig-invalid`);
 the command field holds a valid command (else `command-chars`); the signature verifies (else
 `sig-invalid`). All of these are silent: nothing is answered before the command is authentic.
 From there every outcome is answered on `mcc/r/<RID>`: counter above the last accepted
 (`replay`), expiry (`expired`, `no-clock`, `expiry-too-far`), deny list, rate limit, then the
-counter is persisted and the command runs.
+counter is persisted and the command runs. A whole `time <epoch>` is judged by its own expiry
+instead of the node's clock (below, lou-21). The node subscribes only its own `mcc/cmd/<KEY>`, so
+it makes no topic check of its own.
+
+The rate limit: 50 commands in any 3600 s on both roads together; separately 2 transmit commands
+(`trigger ...`) in any 3600 s; separately (lou-21) one remote `advert` or `advert.zerohop` in any
+1800 s, answered `rate-limited` with the minutes to wait. A refused command spends nothing.
+
+`rekey <new public key>` (lou-20; 43 base64url characters, the 32 bytes of the new command key) is
+a command like any other, signed by the key in use: the node keeps the new key waiting for 60
+minutes and takes it once a command signed by it arrives, answering that one under the new key.
+The console has no `rekey`.
 
 ## Result on MQTT (`mcc/r/<RID>`)
 
@@ -141,7 +152,9 @@ has the AEAD has this too. The node reads the first 136 bytes of the decrypted d
 The node, in order, all silent: `0xC2`, plane on, `cmd.mesh` not off; flags 0 or `0x02`
 (`bad-version`); a command key set; counter above the last accepted (`replay`, before any
 decryption); decrypt; the field ends in 0 and holds a valid 1..57-byte command (`command-chars`);
-the signature (`sig-invalid`); the mesh answer budget. Answered from there: road open (else
+the signature (`sig-invalid`); a counter not answered before since boot (`replay`, silent: a
+resend of an answered request is not answered twice); the mesh answer budget. Answered from
+there: road open (else
 `mesh-closed`, 19), expiry (skipped while the clock is unset), deny list and mesh allowance, rate
 limit, persist, run.
 
@@ -170,7 +183,7 @@ answer, as any silence does.
 | 0 | 4 | tag, echoed |
 | 4 | 1 | kind `0x52`, AAD |
 | 5 | 12 | nonce, random, AAD |
-| 17 | 9 + n | sealed with `K_cmd`: counter (u32) ‖ code (u8) ‖ node clock (u32) ‖ reply (n ≤ 125 bytes) |
+| 17 | 9 + n | sealed with `K_cmd`: counter (u32) ‖ code (u8) ‖ node clock (u32) ‖ reply (n ≤ 125 bytes in a datagram; in a path return, which carries the path back, n ≤ 119 less the path's bytes) |
 | 26 + n | 16 | tag |
 
 Not padded (airtime). The response keeps its tag: the node does not sign it. The companion that
@@ -408,10 +421,10 @@ seal; the rest is someone else's. The Observers in an entry are the relays that 
 | 12 | 4 | node clock, 0 unset |
 | 16 | 4 | last accepted command counter |
 | 20 | 4 | alive interval in force, seconds |
-| 24 | 1 | flags: bit 0 old scheme still accepted (lou-20), bit 1 Observer uplink build, bit 2 auto-reply build, bit 3 clock set, bit 4 relaying is on (`relay own`, on an image that can relay) |
+| 24 | 1 | flags: bit 0 reserved, never set (lou-20 set it while it kept the old scheme's topic), bit 1 Observer uplink build, bit 2 auto-reply build, bit 3 clock set, bit 4 relaying is on (`relay own` or `any`, on an image that can relay) |
 | 25 | 1 | `cmd.mesh`: 0 off, 1 on, 2 auto |
 | 26 | 4 | command-key fingerprint: its first 4 bytes |
-| 30 | 1 | key set via: 0 USB, 1 admin login |
+| 30 | 1 | key set via: 0 USB, 1 admin login, 2 `rekey` |
 | 31 | 1 | battery (lou-21): 2500 + 20 × b mV; 0 no reading (and every node before lou-21), 255 at 7.6 V or more, under 2520 mV as 1 |
 | 32 | 1 + n | firmware version, n ≤ 31 |
 | … | 1 + n | region home, lower case, n ≤ 29, 0 when none |
@@ -438,10 +451,10 @@ will: offline. A higher `(boot counter, sequence)` replaces a lower one.
 | `results` | MQTT results: a success, an answered refusal, a reply cut to 512 |
 | `mesh_requests` | the 136 bytes and the 132 the app sends, the plaintext, the signature; V3z is V3 with flags `0x02` |
 | `mesh_responses` | a sealed mesh response |
-| `forwards` | F1 (direct, no hops, V3z as its body) and F2 (a flood, a `0xC1` body of 81 bytes, which a lou-20 relay sends and a relay from lou-21 answers `bad-body`): every field, the payload, and what the relay opens. The node of the vectors is the relay, the second node the target |
+| `forwards` | F1 (direct, no hops, the target's `0xC2` request with the zero-hop flag) and F2 (a flood in the region home, the target's `0xC2` request): every field, the payload, and what the relay opens. The node of the vectors is the relay, the second node the target. A `0xC1` body, which a lou-20 relay also sent, is answered `bad-body` from lou-21 (a refusal vector) |
 | `forward_results` | F3 (answered, V4 as its response) and F4 (no answer, a taught path) |
 | `guest_forwards` | G1: the owner's guest key from the command seed, `S` with the relay, `K_gfwd`, a guest forward through the second node to the node, what the relay opens, and a `guest-cap` result |
-| `alive` | two alive messages and their opened fields |
+| `alive` | four alive messages and their opened fields, one with a battery |
 | `refusals` | a bit flipped in each region of each message, flags that are refused, the wrong node, the wrong owner, the wrong road in the signature, a replay, a forward's body, route, path and target rules, with the outcome |
 | `not_built` | commands a sender must refuse before signing |
 
@@ -452,6 +465,14 @@ From lou-20 the plane's settings are `cmd` (`set cmd on [<host>]|off`, `get cmd`
 `get relay`; lou-21 adds `any` and `relay.guest`). The names before lou-20 (`mqtt.cmd.*`, `mqtt.relay`) are unknown to it; nodes on
 lou-19 and older know only those. Stored settings carry over unchanged: the names are not stored.
 
-The mesh road admits `time <epoch>` (ten digits): the node steps its clock forward to it when the
-time is at or before the command's own expiry by 3600 s at most, judged without the node's clock.
-Over MQTT `time` stays denied.
+The mesh road admits `time <epoch>` (ten digits, at least 1 January 2025): the node steps its
+clock forward to it when the time is at or before the command's own expiry by 3600 s at most,
+judged without the node's clock. Over MQTT `time` stays denied on lou-20.
+
+## lou-21: the clock either way, on both roads
+
+From lou-21 a whole `time <epoch>` is admitted over MQTT too, by the same rule, and the node sets
+its clock to it forward or back (operator 2026-11-30), answering `OK - clock back N s` or
+`forward`. The counter refuses a replay, so an old step cannot move a clock back again. Any other
+`time` stays denied. A node of the same owner also takes the time from its owner's adverts
+(firmware `docs/upkeep.md`, "The owner's mesh clock"); that is not on the plane.
