@@ -439,6 +439,108 @@ The owner subscribes `mcc/alive/+`, computes and caches `S` per node key, and tr
 what opens is its node; what does not is someone else's (or rekeyed away). An empty payload is the
 will: offline. A higher `(boot counter, sequence)` replaces a lower one.
 
+## The owner's node book (`mcc/book/<ID>`, retained; from mccontrol, W-42)
+
+One sealed, retained message per owner key: the owner's list of nodes and what the tools have learned about each, shared by every mccontrol and the Home Assistant integration holding that key. The broker stores it unread under an ID only the key can compute. Nothing is sent on the air. The `book` section of `vectors/mcc3-vectors.json` is the byte-for-byte example.
+
+### Keys
+
+The command seed is the owner's 32-byte Ed25519 seed (as for `guest_seed`, `mcc3.py`). Both values are made
+again from it each time, never stored:
+
+| name | derivation | use |
+|---|---|---|
+| book ID | HKDF-SHA256(seed, salt empty, info `"mcc3/bookid/"`, 32 bytes) | topic `mcc/book/<ID as 64 upper-case hex>` |
+| K_book | HKDF-SHA256(seed, salt empty, info `"mcc3/bookkey/"`, 32 bytes) | ChaCha20-Poly1305 key |
+
+The signature is by the command key itself (the Ed25519 key from the seed), so a reader checks it against
+the owner's public key, which it has.
+
+### The message
+
+base64url, no padding, retained, on `mcc/book/<ID>`:
+
+```
+'B' (0x42) ‖ format (1, = 1) ‖ nonce (12) ‖ ChaCha20-Poly1305[K_book](plain) ‖ tag (16)
+AAD   = the 14 bytes before the ciphertext ‖ the 32 raw ID bytes   (a book cannot be moved to another ID)
+plain = counter (u64 LE) ‖ signature (64) ‖ body length (u16 LE) ‖ body ‖ zero padding
+signature = Ed25519(command key, "mcc3/book|" ‖ ID (32 raw) ‖ counter (8) ‖ length (2) ‖ body)
+```
+
+The padding makes `2 + length + padding` a multiple of 256, so the size says little about the list. Total
+size: 14 + 8 + 64 + 256·k + 16 = 102 + 256·k bytes, k = 1..23; at most 5 990 bytes, 7 987 base64url
+characters (under the broker's 8 kB cap and Mosquitto's `max_packet_size 16384`). The broker accepts only
+these lengths (or an empty payload, which clears the book).
+
+A reader refuses, silently and without changing anything: a wrong first byte or format, a length not of
+the form above, a tag that fails, a bad signature, a body length beyond the plaintext, a body that does not
+inflate or parse, and a counter lower than the last one it merged.
+
+### The body
+
+Raw DEFLATE (RFC 1951, zlib `wbits=-15`) of canonical JSON: keys sorted, no spaces, UTF-8.
+
+```json
+{"v":1,"at":1796000000,"by":"cli","nodes":{
+  "<KEY 64 upper hex>":{"added":1795000000,"removed":null,"f":{
+     "name":["Meadow",1795000000],
+     "ver":["v1.18.0-lou-21-arrc",1795900000],
+     "meshOnly":[true,1795000000],
+     "relayChoice":[{"relay":"<KEY>","route":"flood"},1795500000],
+     "relayHears":{"<RELAY KEY>":[{"hears":true,"snr":-6.5},1795800000]},
+     "relayPaths":{"<RELAY KEY>":[{"len":2,"path":"a1b2"},1795800000]}}}}}
+```
+
+- `at` and `by` (`cli`, `web` or `ha`) say who wrote it last; they take no part in merging.
+- Plain fields are `[value, t]`, t in Unix seconds of when that fact was learned: `name` (the owner's label),
+  `ver`, `meshOnly`, `relayChoice` (`{relay, route}` or null).
+- Fields kept per relay are maps of the relay's whole key to `[value, t]`: `relayHears` (`{hears, snr}`) and
+  `relayPaths` (`{len, path}` or null).
+- Never in the book: notes, counters, history, alive messages, the catchers, relay misses, groups, region,
+  any command text, any secret.
+- A field or node key a client does not know is carried through unchanged.
+
+### Merging
+
+`merge(a, b)` is commutative and idempotent:
+
+1. Per node, per plain field: the larger `t` wins; on equal `t`, the larger canonical JSON of the value wins.
+2. Per relay inside a per-relay field: the same rule.
+3. `added` and `removed` each take the larger of the two (null is smallest).
+4. A node is **listed** when `removed` is null or `added > removed`.
+5. Evidence (an alive message, the shared node store, an answer) updates fields only and never sets `added`,
+   so a node the owner removed stays out when it is heard again. Only an owner's add (by key, or by adopting a
+   discovered node) sets `added = now`.
+
+### Writing
+
+- One connection per write: subscribe to the exact topic, take the retained book (wait at most 2 s), merge,
+  and publish retained only when the merged document differs from what came in (ignoring `at` and `by`).
+- Counter written = max(now in seconds, last counter seen + 1). An equal counter with a different body is
+  merged, not refused.
+- At most one write a minute per client; a change in between marks the book dirty and is written next time.
+- Write again when the stored book's `at` is over 30 days old, so the server's 180-day expiry never drops a
+  book in use.
+- Too big for k = 23: first drop the fields of removed nodes, then the oldest removal entries. Still too big:
+  write nothing and tell the owner.
+
+### Reading
+
+Readers subscribe to the exact `mcc/book/<ID>` only, never `mcc/book/+`: the broker cannot refuse an
+overwrite or an empty publish from any login, so the ID is kept unknowable, like `mcc/r/<RID>`. Read at
+unlock (web, Home Assistant) or at the start of `devices`, `discover` and `send` when the last read is over
+5 minutes old (terminal tool). Home Assistant stays subscribed and merges each change as it arrives.
+
+### Switching it off
+
+A setting per key, on by default, said plainly at first use ("your node list is kept sealed on the command
+server so your other mccontrol and Home Assistant see it; only your key opens it"). Off asks for confirmation,
+publishes an empty retained message (the server's copy is gone), and stops reading and writing.
+
+### After a key replacement
+
+The merged book is written under the new key's ID; the old one is left to expire (180 days).
+
 ## What the vectors hold
 
 `vectors/mcc3-vectors.json`, made from fixed seeds (counting bytes; on no node) and fixed nonces:
