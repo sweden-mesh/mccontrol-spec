@@ -905,7 +905,7 @@ Anything else is answered `not-allowed`.
 |---|---|
 | `set prv.key`, `set public.key` | identity: a changed key is a different node |
 | `set cmd` (so also `set cmd.pubkey`, `set cmd.slot`, `set cmd.mesh`), `get cmd.pubkey` | the plane itself: it would take the node out of its owner's reach |
-| `set wifi.pwd`, `get wifi.pwd`, `set wifi.ssid`, `get wifi.ssid`, `set password`, `get password`, `password`, `set guest.password`, `get guest.password`, `set alert.psk`, `get alert.psk`, `set bridge.secret`, `get bridge.secret`, `set snmp.community`, `get snmp.community`, `set tls`, `get tls`, `tls.bundletest`, `get prv.key` | credentials, read and written |
+| `set wifi.pwd`, `get wifi.pwd`, `set wifi.ssid`, `get wifi.ssid`, `set password`, `get password`, `password`, `set guest.password`, `get guest.password`, `set ro.password`, `get ro.password` (MeshCore 1.19, from lou-22), `set alert.psk`, `get alert.psk`, `set bridge.secret`, `get bridge.secret`, `set snmp.community`, `get snmp.community`, `set tls`, `get tls`, `tls.bundletest`, `get prv.key` | credentials, read and written |
 | `set mqtt.email`, `get mqtt.email`, `set mqtt.owner`, `get mqtt.owner`, `set owner.info`, `get owner.info` | whose the node is |
 | `erase`, `start`, `poweroff`, `shutdown`, `set bootloader.ver` | destructive, or no way back |
 | `set lat`, `set lon`, `get lat`, `get lon`, `set role`, `set repeat` | position and role. `set repeat off` would let a leaked key silence a region |
@@ -915,6 +915,7 @@ Anything else is answered `not-allowed`.
 | `log`, `stats-core`, `stats-packets`, `stats-radio`, `stats-radio-diag` | local console only |
 
 Secret prefixes: `get prv`, `set prv`, `get password`, `set password`, `get guest.password`,
+`get ro.password`, `set ro.password`,
 `get wifi.pwd`, `set wifi.pwd`, `get alert.psk`, `set alert.psk`, `get bridge.secret`,
 `set bridge.secret`, `get snmp.community`, `set snmp.community`, `get cmd.pubkey`, `set cmd`,
 `get tls`, `set tls`.
