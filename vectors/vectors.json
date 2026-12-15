@@ -731,6 +731,18 @@
    {
     "command": "atx",
     "refusal": "not a command the control plane admits"
+   },
+   {
+    "command": "at cancel 3x",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000x ver",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "refusal": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide"
    }
   ],
   "caution": [
@@ -1088,6 +1100,18 @@
    },
    {
     "command": "atx",
+    "caution": null
+   },
+   {
+    "command": "at cancel 3x",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000x ver",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
     "caution": null
    }
   ],
@@ -1447,6 +1471,18 @@
    {
     "command": "atx",
     "read": false
+   },
+   {
+    "command": "at cancel 3x",
+    "read": false
+   },
+   {
+    "command": "at 1900000000x ver",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "read": false
    }
   ],
   "is_transmit": [
@@ -1804,6 +1840,18 @@
    },
    {
     "command": "atx",
+    "transmit": false
+   },
+   {
+    "command": "at cancel 3x",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000x ver",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
     "transmit": false
    }
   ],
@@ -2163,6 +2211,18 @@
    {
     "command": "atx",
     "refusal": null
+   },
+   {
+    "command": "at cancel 3x",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000x ver",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "refusal": null
    }
   ],
   "needs": [
@@ -2520,6 +2580,18 @@
    },
    {
     "command": "atx",
+    "tag": null
+   },
+   {
+    "command": "at cancel 3x",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000x ver",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
     "tag": null
    }
   ],
@@ -4717,6 +4789,21 @@
     "command": "atx",
     "uplink": "not a command the control plane admits",
     "mesh_only": "not a command the control plane admits"
+   },
+   {
+    "command": "at cancel 3x",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000x ver",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "uplink": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide",
+    "mesh_only": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide"
    },
    {
     "command": "set wifi.ssid HomeNet",
