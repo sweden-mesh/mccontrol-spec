@@ -3021,7 +3021,7 @@
      "get relay.guest": null,
      "at": null,
      "at 1900000000 reboot": null,
-     "at 1900000000 set autoreply on": null
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3321,7 +3321,7 @@
      "get relay.guest": null,
      "at": null,
      "at 1900000000 reboot": null,
-     "at 1900000000 set autoreply on": null
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3471,7 +3471,7 @@
      "get relay.guest": null,
      "at": null,
      "at 1900000000 reboot": null,
-     "at 1900000000 set autoreply on": null
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3821,7 +3821,7 @@
      "get relay.guest": null,
      "at": null,
      "at 1900000000 reboot": null,
-     "at 1900000000 set autoreply on": null
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3871,7 +3871,7 @@
      "get relay.guest": null,
      "at": null,
      "at 1900000000 reboot": null,
-     "at 1900000000 set autoreply on": null
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3971,7 +3971,7 @@
      "get relay.guest": null,
      "at": null,
      "at 1900000000 reboot": null,
-     "at 1900000000 set autoreply on": null
+     "at 1900000000 set autoreply on": "ar"
     }
    }
   ],
