@@ -1,9 +1,9 @@
 # The mccontrol protocol (mcc3)
 
 This document describes the remote-control plane of the MeshCore-lou firmware, as its lou-21
-branch implements it. It holds what a firmware, a tool or a command server needs to be
-compatible, with no other document open. The scheme is named **mcc3**. It is the only scheme
-in lou-21.
+and lou-22 releases implement it. It holds what a firmware, a tool or a command server needs
+to be compatible, with no other document open. The scheme is named **mcc3**. It is the only
+scheme from lou-21 on.
 
 Where this document and the firmware differ, the firmware is right and this document has an
 error. Section 20 lists the places where the sources it was written from differ from each other.
