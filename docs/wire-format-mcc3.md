@@ -431,6 +431,14 @@ seal; the rest is someone else's. The Observers in an entry are the relays that 
 | 32 | 1 + n | firmware version, n ≤ 31 |
 | … | 1 + n | region home, lower case, n ≤ 29, 0 when none |
 | … | 1 + n | node name, n ≤ 32 |
+| … | 1 | `at` runs carried (lou-23; 0 before, where this byte is padding) |
+| … | 4 + 4 + 1 + n | per run, newest first: its number, the node clock when it ran, the answer, n ≤ 40 |
+
+The runs (lou-23, operator 2026-12-15) are the last of the node's 4 kept `at` results that fit:
+each is taken while 9 bytes or more are left, its answer cut on a character boundary to what is
+left and to 40 bytes; the first that does not fit ends the list. With every string at its longest
+32 bytes are left, so one run always fits, its answer cut to 23 bytes. The full list is the
+answer to `at`.
 
 Strings are length-prefixed UTF-8, cut on a character boundary. Sent after the plane connects
 (+ 0-120 s), then every `interval × U(0.5, 1.5)` (`set alive.interval`, 5..1440 minutes, default

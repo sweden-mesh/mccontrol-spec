@@ -152,6 +152,38 @@
    "read": true
   },
   {
+   "text": "get mqtt.stacks",
+   "group": "reads",
+   "kind": "none",
+   "choices": [],
+   "examples": [],
+   "read": true
+  },
+  {
+   "text": "get mqtt.selfheal",
+   "group": "reads",
+   "kind": "none",
+   "choices": [],
+   "examples": [],
+   "read": true
+  },
+  {
+   "text": "get crash",
+   "group": "reads",
+   "kind": "none",
+   "choices": [],
+   "examples": [],
+   "read": true
+  },
+  {
+   "text": "get stack",
+   "group": "reads",
+   "kind": "none",
+   "choices": [],
+   "examples": [],
+   "read": true
+  },
+  {
    "text": "get cmd",
    "group": "reads",
    "kind": "none",
@@ -912,6 +944,17 @@
    "read": false
   },
   {
+   "text": "set mqtt.selfheal",
+   "group": "MQTT",
+   "kind": "choice",
+   "choices": [
+    "on",
+    "off"
+   ],
+   "examples": [],
+   "read": false
+  },
+  {
    "text": "set relay",
    "group": "MQTT",
    "kind": "choice",
@@ -1109,6 +1152,14 @@
   },
   {
    "text": "clear stats",
+   "group": "node",
+   "kind": "none",
+   "choices": [],
+   "examples": [],
+   "read": false
+  },
+  {
+   "text": "clear crash",
    "group": "node",
    "kind": "none",
    "choices": [],

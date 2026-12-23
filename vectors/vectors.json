@@ -667,6 +667,82 @@
    {
     "command": "set relay.guest 10",
     "refusal": null
+   },
+   {
+    "command": "at",
+    "refusal": null
+   },
+   {
+    "command": "AT",
+    "refusal": null
+   },
+   {
+    "command": "at cancel 3",
+    "refusal": null
+   },
+   {
+    "command": "at cancel",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000 reboot",
+    "refusal": null
+   },
+   {
+    "command": "at  1900000000  get stats",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 trigger test",
+    "refusal": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide"
+   },
+   {
+    "command": "at 1900000000 advert.zerohop",
+    "refusal": "denied: at cannot hold advert.zerohop: a transmission: many nodes sending at one moment collide"
+   },
+   {
+    "command": "at 1900000000 get advert.interval",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 time 1900000000",
+    "refusal": "denied: at cannot hold time: the clock that decides when it runs"
+   },
+   {
+    "command": "at 1900000000 at 1 ver",
+    "refusal": "denied: at cannot hold at: an `at` cannot hold another"
+   },
+   {
+    "command": "at 1900000000 set prv.key 00",
+    "refusal": "the held command: denied: identity: a changed key is a different node"
+   },
+   {
+    "command": "at 1900000000",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at x ver",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 4294967296 ver",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "atx",
+    "refusal": "not a command the control plane admits"
+   },
+   {
+    "command": "at cancel 3x",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000x ver",
+    "refusal": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "refusal": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide"
    }
   ],
   "caution": [
@@ -960,6 +1036,82 @@
    },
    {
     "command": "set relay.guest 10",
+    "caution": null
+   },
+   {
+    "command": "at",
+    "caution": null
+   },
+   {
+    "command": "AT",
+    "caution": null
+   },
+   {
+    "command": "at cancel 3",
+    "caution": null
+   },
+   {
+    "command": "at cancel",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 reboot",
+    "caution": null
+   },
+   {
+    "command": "at  1900000000  get stats",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 trigger test",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 advert.zerohop",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 get advert.interval",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 time 1900000000",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 at 1 ver",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 set prv.key 00",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000",
+    "caution": null
+   },
+   {
+    "command": "at x ver",
+    "caution": null
+   },
+   {
+    "command": "at 4294967296 ver",
+    "caution": null
+   },
+   {
+    "command": "atx",
+    "caution": null
+   },
+   {
+    "command": "at cancel 3x",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000x ver",
+    "caution": null
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
     "caution": null
    }
   ],
@@ -1255,6 +1407,82 @@
    {
     "command": "set relay.guest 10",
     "read": false
+   },
+   {
+    "command": "at",
+    "read": false
+   },
+   {
+    "command": "AT",
+    "read": false
+   },
+   {
+    "command": "at cancel 3",
+    "read": false
+   },
+   {
+    "command": "at cancel",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 reboot",
+    "read": false
+   },
+   {
+    "command": "at  1900000000  get stats",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 trigger test",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 advert.zerohop",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 get advert.interval",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 time 1900000000",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 at 1 ver",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 set prv.key 00",
+    "read": false
+   },
+   {
+    "command": "at 1900000000",
+    "read": false
+   },
+   {
+    "command": "at x ver",
+    "read": false
+   },
+   {
+    "command": "at 4294967296 ver",
+    "read": false
+   },
+   {
+    "command": "atx",
+    "read": false
+   },
+   {
+    "command": "at cancel 3x",
+    "read": false
+   },
+   {
+    "command": "at 1900000000x ver",
+    "read": false
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "read": false
    }
   ],
   "is_transmit": [
@@ -1548,6 +1776,82 @@
    },
    {
     "command": "set relay.guest 10",
+    "transmit": false
+   },
+   {
+    "command": "at",
+    "transmit": false
+   },
+   {
+    "command": "AT",
+    "transmit": false
+   },
+   {
+    "command": "at cancel 3",
+    "transmit": false
+   },
+   {
+    "command": "at cancel",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 reboot",
+    "transmit": false
+   },
+   {
+    "command": "at  1900000000  get stats",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 trigger test",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 advert.zerohop",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 get advert.interval",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 time 1900000000",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 at 1 ver",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 set prv.key 00",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000",
+    "transmit": false
+   },
+   {
+    "command": "at x ver",
+    "transmit": false
+   },
+   {
+    "command": "at 4294967296 ver",
+    "transmit": false
+   },
+   {
+    "command": "atx",
+    "transmit": false
+   },
+   {
+    "command": "at cancel 3x",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000x ver",
+    "transmit": false
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
     "transmit": false
    }
   ],
@@ -1843,6 +2147,82 @@
    {
     "command": "set relay.guest 10",
     "refusal": null
+   },
+   {
+    "command": "at",
+    "refusal": null
+   },
+   {
+    "command": "AT",
+    "refusal": null
+   },
+   {
+    "command": "at cancel 3",
+    "refusal": null
+   },
+   {
+    "command": "at cancel",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 reboot",
+    "refusal": null
+   },
+   {
+    "command": "at  1900000000  get stats",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 trigger test",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 advert.zerohop",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 get advert.interval",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 time 1900000000",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 at 1 ver",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 set prv.key 00",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000",
+    "refusal": null
+   },
+   {
+    "command": "at x ver",
+    "refusal": null
+   },
+   {
+    "command": "at 4294967296 ver",
+    "refusal": null
+   },
+   {
+    "command": "atx",
+    "refusal": null
+   },
+   {
+    "command": "at cancel 3x",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000x ver",
+    "refusal": null
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "refusal": null
    }
   ],
   "needs": [
@@ -2137,6 +2517,82 @@
    {
     "command": "set relay.guest 10",
     "tag": "ar-11"
+   },
+   {
+    "command": "at",
+    "tag": "lou-23"
+   },
+   {
+    "command": "AT",
+    "tag": "lou-23"
+   },
+   {
+    "command": "at cancel 3",
+    "tag": "lou-23"
+   },
+   {
+    "command": "at cancel",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000 reboot",
+    "tag": "lou-23"
+   },
+   {
+    "command": "at  1900000000  get stats",
+    "tag": "lou-23"
+   },
+   {
+    "command": "at 1900000000 trigger test",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000 advert.zerohop",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000 get advert.interval",
+    "tag": "lou-23"
+   },
+   {
+    "command": "at 1900000000 time 1900000000",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000 at 1 ver",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000 set prv.key 00",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000",
+    "tag": null
+   },
+   {
+    "command": "at x ver",
+    "tag": null
+   },
+   {
+    "command": "at 4294967296 ver",
+    "tag": null
+   },
+   {
+    "command": "atx",
+    "tag": null
+   },
+   {
+    "command": "at cancel 3x",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000x ver",
+    "tag": null
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "tag": null
    }
   ],
   "firmware": [
@@ -2164,7 +2620,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2181,7 +2640,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2208,7 +2670,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2225,7 +2690,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2252,7 +2720,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2269,7 +2740,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2296,7 +2770,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2313,7 +2790,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2340,7 +2820,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2357,7 +2840,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2384,7 +2870,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2401,7 +2890,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2428,7 +2920,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2445,7 +2940,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2472,7 +2970,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2489,7 +2990,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2516,7 +3020,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": "rc",
@@ -2533,7 +3040,10 @@
      "set relay own": "rc",
      "get relay": "rc",
      "set relay any": "rc",
-     "get relay.guest": "rc"
+     "get relay.guest": "rc",
+     "at": "rc",
+     "at 1900000000 reboot": "rc",
+     "at 1900000000 set autoreply on": "rc"
     }
    },
    {
@@ -2560,7 +3070,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2577,7 +3090,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -2604,7 +3120,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2621,7 +3140,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2648,7 +3170,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2665,7 +3190,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2692,7 +3220,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2709,7 +3240,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2736,7 +3270,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2753,7 +3290,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2780,7 +3320,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": "rc",
@@ -2797,7 +3340,10 @@
      "set relay own": "rc",
      "get relay": "rc",
      "set relay any": "rc",
-     "get relay.guest": "rc"
+     "get relay.guest": "rc",
+     "at": "rc",
+     "at 1900000000 reboot": "rc",
+     "at 1900000000 set autoreply on": "rc"
     }
    },
    {
@@ -2824,7 +3370,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2841,7 +3390,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -2868,7 +3420,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2885,7 +3440,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2912,7 +3470,10 @@
      "set relay own": true,
      "get relay": true,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2929,7 +3490,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -2956,7 +3520,10 @@
      "set relay own": true,
      "get relay": true,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -2973,7 +3540,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3000,7 +3570,10 @@
      "set relay own": true,
      "get relay": true,
      "set relay any": true,
-     "get relay.guest": true
+     "get relay.guest": true,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -3017,7 +3590,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -3044,7 +3620,10 @@
      "set relay own": true,
      "get relay": true,
      "set relay any": true,
-     "get relay.guest": true
+     "get relay.guest": true,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -3061,7 +3640,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -3088,7 +3670,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": "rc",
@@ -3105,7 +3690,10 @@
      "set relay own": "rc",
      "get relay": "rc",
      "set relay any": "rc",
-     "get relay.guest": "rc"
+     "get relay.guest": "rc",
+     "at": "rc",
+     "at 1900000000 reboot": "rc",
+     "at 1900000000 set autoreply on": "rc"
     }
    },
    {
@@ -3132,7 +3720,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": "rc",
@@ -3149,7 +3740,10 @@
      "set relay own": "rc",
      "get relay": "rc",
      "set relay any": "rc",
-     "get relay.guest": "rc"
+     "get relay.guest": "rc",
+     "at": "rc",
+     "at 1900000000 reboot": "rc",
+     "at 1900000000 set autoreply on": "rc"
     }
    },
    {
@@ -3176,7 +3770,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": "rc",
@@ -3193,7 +3790,110 @@
      "set relay own": "rc",
      "get relay": "rc",
      "set relay any": "rc",
-     "get relay.guest": "rc"
+     "get relay.guest": "rc",
+     "at": "rc",
+     "at 1900000000 reboot": "rc",
+     "at 1900000000 set autoreply on": "rc"
+    }
+   },
+   {
+    "version": "esp32s3-v1.18.0-lou-23-asarrc-observer-1a2b3c4",
+    "revision": 23,
+    "features": "asarrc",
+    "entry": "lou-23",
+    "speaks_v2": true,
+    "admits_utf8": true,
+    "relays": true,
+    "private_subtype": 240,
+    "admits": {
+     "ver": true,
+     "get autoreply": true,
+     "set autoreply on": true,
+     "trigger test": true,
+     "region": true,
+     "cmd ping": true,
+     "get stats": true,
+     "set txdelay 0.5": true,
+     "get txdelay": true,
+     "set prv.key 00": false,
+     "ota update": true,
+     "set relay own": true,
+     "get relay": true,
+     "set relay any": true,
+     "get relay.guest": true,
+     "at": true,
+     "at 1900000000 reboot": true,
+     "at 1900000000 set autoreply on": true
+    },
+    "lacks": {
+     "ver": null,
+     "get autoreply": null,
+     "set autoreply on": null,
+     "trigger test": null,
+     "region": null,
+     "cmd ping": null,
+     "get stats": null,
+     "set txdelay 0.5": null,
+     "get txdelay": null,
+     "set prv.key 00": null,
+     "ota update": null,
+     "set relay own": null,
+     "get relay": null,
+     "set relay any": null,
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
+    }
+   },
+   {
+    "version": "esp32s3-v1.18.0-lou-23-asrc-observer-1a2b3c4",
+    "revision": 23,
+    "features": "asrc",
+    "entry": "lou-23",
+    "speaks_v2": true,
+    "admits_utf8": true,
+    "relays": true,
+    "private_subtype": 240,
+    "admits": {
+     "ver": true,
+     "get autoreply": false,
+     "set autoreply on": false,
+     "trigger test": false,
+     "region": true,
+     "cmd ping": true,
+     "get stats": true,
+     "set txdelay 0.5": true,
+     "get txdelay": true,
+     "set prv.key 00": false,
+     "ota update": true,
+     "set relay own": true,
+     "get relay": true,
+     "set relay any": true,
+     "get relay.guest": true,
+     "at": true,
+     "at 1900000000 reboot": true,
+     "at 1900000000 set autoreply on": false
+    },
+    "lacks": {
+     "ver": null,
+     "get autoreply": "ar",
+     "set autoreply on": "ar",
+     "trigger test": "ar",
+     "region": null,
+     "cmd ping": null,
+     "get stats": null,
+     "set txdelay 0.5": null,
+     "get txdelay": null,
+     "set prv.key 00": null,
+     "ota update": null,
+     "set relay own": null,
+     "get relay": null,
+     "set relay any": null,
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3220,7 +3920,10 @@
      "set relay own": false,
      "get relay": false,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -3237,7 +3940,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": "ar"
     }
    },
    {
@@ -3264,7 +3970,10 @@
      "set relay own": true,
      "get relay": true,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -3281,7 +3990,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": null
     }
    },
    {
@@ -3308,7 +4020,10 @@
      "set relay own": true,
      "get relay": true,
      "set relay any": false,
-     "get relay.guest": false
+     "get relay.guest": false,
+     "at": false,
+     "at 1900000000 reboot": false,
+     "at 1900000000 set autoreply on": false
     },
     "lacks": {
      "ver": null,
@@ -3325,7 +4040,10 @@
      "set relay own": null,
      "get relay": null,
      "set relay any": null,
-     "get relay.guest": null
+     "get relay.guest": null,
+     "at": null,
+     "at 1900000000 reboot": null,
+     "at 1900000000 set autoreply on": "ar"
     }
    }
   ],
@@ -3993,6 +4711,101 @@
     "mesh_only": null
    },
    {
+    "command": "at",
+    "uplink": null,
+    "mesh_only": null
+   },
+   {
+    "command": "AT",
+    "uplink": null,
+    "mesh_only": null
+   },
+   {
+    "command": "at cancel 3",
+    "uplink": null,
+    "mesh_only": null
+   },
+   {
+    "command": "at cancel",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000 reboot",
+    "uplink": null,
+    "mesh_only": null
+   },
+   {
+    "command": "at  1900000000  get stats",
+    "uplink": null,
+    "mesh_only": null
+   },
+   {
+    "command": "at 1900000000 trigger test",
+    "uplink": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide",
+    "mesh_only": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide"
+   },
+   {
+    "command": "at 1900000000 advert.zerohop",
+    "uplink": "denied: at cannot hold advert.zerohop: a transmission: many nodes sending at one moment collide",
+    "mesh_only": "denied: at cannot hold advert.zerohop: a transmission: many nodes sending at one moment collide"
+   },
+   {
+    "command": "at 1900000000 get advert.interval",
+    "uplink": null,
+    "mesh_only": null
+   },
+   {
+    "command": "at 1900000000 time 1900000000",
+    "uplink": "denied: at cannot hold time: the clock that decides when it runs",
+    "mesh_only": "denied: at cannot hold time: the clock that decides when it runs"
+   },
+   {
+    "command": "at 1900000000 at 1 ver",
+    "uplink": "denied: at cannot hold at: an `at` cannot hold another",
+    "mesh_only": "denied: at cannot hold at: an `at` cannot hold another"
+   },
+   {
+    "command": "at 1900000000 set prv.key 00",
+    "uplink": "the held command: denied: identity: a changed key is a different node",
+    "mesh_only": "the held command: denied: identity: a changed key is a different node"
+   },
+   {
+    "command": "at 1900000000",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at x ver",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 4294967296 ver",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "atx",
+    "uplink": "not a command the control plane admits",
+    "mesh_only": "not a command the control plane admits"
+   },
+   {
+    "command": "at cancel 3x",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000x ver",
+    "uplink": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one",
+    "mesh_only": "not an at the node reads: at alone lists, at cancel <counter> drops one, at <epoch> <command> holds one"
+   },
+   {
+    "command": "at 1900000000 TRIGGER test",
+    "uplink": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide",
+    "mesh_only": "denied: at cannot hold trigger: a transmission: many nodes sending at one moment collide"
+   },
+   {
     "command": "set wifi.ssid HomeNet",
     "uplink": null,
     "mesh_only": "denied: a mesh-only node has no Wi-Fi or MQTT; the firmware refuses it there (not-allowed)"
@@ -4106,6 +4919,36 @@
     "command": "set mqtt1",
     "uplink": null,
     "mesh_only": null
+   },
+   {
+    "command": "at 1900000000 ota check",
+    "uplink": null,
+    "mesh_only": "denied: a mesh-only node has no Wi-Fi or MQTT; the firmware refuses it there (not-allowed)"
+   },
+   {
+    "command": "AT 1900000000 OTA UPDATE",
+    "uplink": null,
+    "mesh_only": "denied: a mesh-only node has no Wi-Fi or MQTT; the firmware refuses it there (not-allowed)"
+   },
+   {
+    "command": "at 1900000000 set mqtt1.preset a",
+    "uplink": null,
+    "mesh_only": "denied: a mesh-only node has no Wi-Fi or MQTT; the firmware refuses it there (not-allowed)"
+   },
+   {
+    "command": "at 1900000000 get name",
+    "uplink": null,
+    "mesh_only": null
+   },
+   {
+    "command": "at 1900000000 ota checkx",
+    "uplink": "the held command: not a command the control plane admits",
+    "mesh_only": "the held command: not a command the control plane admits"
+   },
+   {
+    "command": "at 1900000000 set wifi.ssid HomeNet",
+    "uplink": "the held command: denied: which network the node is on",
+    "mesh_only": "the held command: denied: which network the node is on"
    }
   ],
   "firmware": [
@@ -4227,6 +5070,16 @@
    {
     "version": "esp32s3-v1.18.0-lou-19-ar-1a2b3c4d",
     "speaks_mesh": false,
+    "mesh_only": false
+   },
+   {
+    "version": "esp32s3-v1.18.0-lou-23-asarrc-observer-1a2b3c4",
+    "speaks_mesh": true,
+    "mesh_only": false
+   },
+   {
+    "version": "esp32s3-v1.18.0-lou-23-asrc-observer-1a2b3c4",
+    "speaks_mesh": true,
     "mesh_only": false
    },
    {
