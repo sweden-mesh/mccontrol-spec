@@ -2,7 +2,7 @@
 
 What mccontrol sends to a MeshCore Observer repeater and what the repeater sends back, byte for
 byte. The firmware is the authority on what a node accepts
-([MeshCore-lou, docs/mqtt-control.md](https://github.com/sweden-mesh/MeshCore-lou/blob/fork/observer/docs/mqtt-control.md));
+([lou-lib, docs/mqtt-control.md](https://github.com/sweden-mesh/lou-lib/blob/main/docs/mqtt-control.md));
 this page describes the same formats from the sender's side. The constants are in
 [`data/protocol.json`](../data/protocol.json), the result codes in
 [`data/results.json`](../data/results.json), and every format below has worked examples in

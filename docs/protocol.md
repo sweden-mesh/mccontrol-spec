@@ -1,6 +1,6 @@
 # The mccontrol protocol (mcc3)
 
-This document describes the remote-control plane of the MeshCore-lou firmware, as its lou-21
+This document describes the remote-control plane of the lou firmware (MeshCore-lou-observer, -core and -gdpr, shared code in lou-lib), as its lou-21
 and lou-22 releases implement it. It holds what a firmware, a tool or a command server needs
 to be compatible, with no other document open. The scheme is named **mcc3**. It is the only
 scheme from lou-21 on.
@@ -1856,7 +1856,7 @@ alone cannot pin; they must be tested against the rules of the section named.
 
 ### 18.5 Not required
 
-These belong to the MeshCore-lou firmware or to the reference tools. A compatible
+These belong to the lou firmware or to the reference tools. A compatible
 implementation may do them differently or not at all.
 
 - **The wording of replies.** The reply texts of `get cmd`, `get cmd.mesh`, `get relay`,

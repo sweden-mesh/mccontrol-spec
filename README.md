@@ -54,7 +54,11 @@ script that fetches a tag, checks every file against the manifest and writes the
 3. In mccontrol-cli: `python scripts/spec_sync.py v0.2.0`. In mccontrol-web:
    `node scripts/spec-sync.mjs v0.2.0`. Both suites must pass before the tag is used.
 
-The firmware ([MeshCore-lou](https://github.com/sweden-mesh/MeshCore-lou)) is the authority on
+The firmware (lou: [MeshCore-lou-observer](https://github.com/sweden-mesh/MeshCore-lou-observer),
+[MeshCore-lou-core](https://github.com/sweden-mesh/MeshCore-lou-core),
+[MeshCore-lou-gdpr](https://github.com/sweden-mesh/MeshCore-lou-gdpr), shared code and docs in
+[lou-lib](https://github.com/sweden-mesh/lou-lib); releases up to the move in
+[MeshCore-lou](https://github.com/sweden-mesh/MeshCore-lou/releases)) is the authority on
 what a node accepts; this repository follows it.
 
 ## Licence
