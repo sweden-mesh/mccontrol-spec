@@ -908,7 +908,7 @@ Anything else is answered `not-allowed`.
 | `set wifi.pwd`, `get wifi.pwd`, `set wifi.ssid`, `get wifi.ssid`, `set password`, `get password`, `password`, `set guest.password`, `get guest.password`, `set ro.password`, `get ro.password` (MeshCore 1.19, from lou-22), `set alert.psk`, `get alert.psk`, `set bridge.secret`, `get bridge.secret`, `set snmp.community`, `get snmp.community`, `set tls`, `get tls`, `tls.bundletest`, `get prv.key` | credentials, read and written |
 | `set mqtt.email`, `get mqtt.email`, `set mqtt.owner`, `get mqtt.owner`, `set owner.info`, `get owner.info` | whose the node is |
 | `erase`, `start`, `poweroff`, `shutdown`, `set bootloader.ver` | destructive, or no way back |
-| `set lat`, `set lon`, `get lat`, `get lon`, `set role`, `set repeat` | position and role. `set repeat off` would let a leaked key silence a region |
+| `set lat`, `set lon`, `get lat`, `get lon`, `get config` (lou-24: the line carries lat, lon and owner.info, so every page of it), `set role`, `set repeat` | position and role. `set repeat off` would let a leaked key silence a region |
 | `set freq`, `set radio`, `set tx`, `set extra.sf`, `set dutycycle`, `tempradio` | the radio: a wrong value takes the node off the mesh |
 | `alert`, `set advert.interval`, `set flood.advert.interval` | transmissions and airtime. Up to lou-20 `advert` too; from lou-21 exactly `advert` and `advert.zerohop` are admitted, one per 30 minutes (section 9.1) |
 | `time` | it steps the clock that judges expiry (a whole `time <epoch>` is the exception: 10.2, the mesh road from lou-20, both roads from lou-21) |
