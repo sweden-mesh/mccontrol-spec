@@ -536,7 +536,7 @@ Raw DEFLATE (RFC 1951, zlib `wbits=-15`) of canonical JSON: keys sorted, no spac
   A last write in the future (the clock was ahead) does not hold the next one.
 - Write again when the stored book's `at` is over 30 days old, so the server's 180-day expiry never drops a
   book in use.
-- Too big for k = 23: first drop the fields of removed nodes, then the oldest removal entries, but never one for a node the server's book still lists (the program that lists it would write it back for ever). Still too big:
+- Too big for k = 23: first drop the fields of removed nodes, then the oldest removal entries, those of nodes the server's book still lists last (the program that lists one would write it back for ever). Still too big:
   write nothing and tell the owner.
 
 ### Reading
