@@ -1099,7 +1099,7 @@ Rules that go with the table:
 | 1 | `no-answer` | sent; nothing came back in 120 s. **Not a refusal**: the target may have run the command |
 | 2 | `off` | `relay off` |
 | 3 | `expired` | the expiry has passed, or is more than 300 s ahead |
-| 4 | `replay` | the forward counter was not above the last one |
+| 4 | `replay` | the forward counter was not above the last one. MQTT can deliver one forward twice: the copy gets `replay` while the first may still be sent and answered |
 | 5 | `bad-body` | the body, route, path or target was refused |
 | 6 | `busy` | another forward is waiting |
 | 7 | `rate-limited` | no airtime left for now, or a flood limit |
@@ -1109,7 +1109,8 @@ Rules that go with the table:
 | 11 | `guests-full` | a guest forward: the guests' half of the relay's floods or airtime is spent |
 | 12 | `target-cap` | a guest forward: the target has had its floods from guests for the day |
 
-With status 2 and up, nothing was sent. Status numbers are fixed, and new ones are appended.
+With status 2 and up, this delivery sent nothing. After `replay` an owner keeps waiting for the answer to the
+first one, and never says that nothing was sent. Status numbers are fixed, and new ones are appended.
 The response is copied as the relay received it, so it may end in up to 15 zero bytes of
 MeshCore's block padding.
 

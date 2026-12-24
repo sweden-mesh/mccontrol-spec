@@ -290,7 +290,7 @@ they apply to the request as to any mesh request.
 | 1 | `no-answer` | sent, nothing came back in 120 s. **Not a refusal**: the target may have run the command |
 | 2 | `off` | `relay off` |
 | 3 | `expired` | the expiry has passed, or is more than 300 s ahead |
-| 4 | `replay` | the forward counter was not above the last |
+| 4 | `replay` | the forward counter was not above the last. MQTT can deliver one forward twice: the copy gets `replay` while the first may still be sent and answered |
 | 5 | `bad-body` | the body, route, path or target was refused |
 | 6 | `busy` | another forward is waiting |
 | 7 | `rate-limited` | no airtime left for now, or a flood limit |
@@ -301,7 +301,8 @@ they apply to the request as to any mesh request.
 | 12 | `target-cap` | a guest forward: the target has had its 10 floods from guests for the day |
 
 Their texts for a person are in [results.json](../data/results.json) under `forward`. With
-status 2 and up nothing was sent.
+status 2 and up this delivery sent nothing. After `replay` an owner keeps waiting for the answer to the
+first one, and never says that nothing was sent.
 
 The owner tries the `K_fwd` of each relay it awaits on this RID when the kind is `0x66`, matches
 the forward counter, then reads the response exactly as a companion's: put four zero bytes in
