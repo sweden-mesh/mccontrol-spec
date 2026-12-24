@@ -484,7 +484,12 @@ these lengths (or an empty payload, which clears the book).
 
 A reader refuses, silently and without changing anything: a wrong first byte or format, a length not of
 the form above, a tag that fails, a bad signature, a body length beyond the plaintext, a body that does not
-inflate or parse, and a counter lower than the last one it merged.
+inflate or parse.
+
+A rightly signed book is merged whatever its counter: a writer whose clock is behind writes a lower one, and
+refusing it would lose that writer's change at the next write. Merging loses nothing, so an older book put
+back does no harm either, with one exception: a removal that was dropped for size (see Writing) can come
+undone. `open_book` can still be given a last counter and then refuses a lower one (`old-counter`).
 
 ### The body
 
@@ -526,9 +531,9 @@ Raw DEFLATE (RFC 1951, zlib `wbits=-15`) of canonical JSON: keys sorted, no spac
 
 - One connection per write: subscribe to the exact topic, take the retained book (wait at most 2 s), merge,
   and publish retained only when the merged document differs from what came in (ignoring `at` and `by`).
-- Counter written = max(now in seconds, last counter seen + 1). An equal counter with a different body is
-  merged, not refused.
+- Counter written = max(now in seconds, highest counter seen + 1). It orders a client's own writes only.
 - At most one write a minute per client; a change in between marks the book dirty and is written next time.
+  A last write in the future (the clock was ahead) does not hold the next one.
 - Write again when the stored book's `at` is over 30 days old, so the server's 180-day expiry never drops a
   book in use.
 - Too big for k = 23: first drop the fields of removed nodes, then the oldest removal entries. Still too big:
