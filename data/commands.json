@@ -835,7 +835,7 @@
    "examples": [
     "type=advert hops>3",
     "unscoped reserve=300",
-    "from=4AC6"
+    "from=A1B2"
    ],
    "read": false
   },
