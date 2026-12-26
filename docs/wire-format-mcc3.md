@@ -527,6 +527,10 @@ Raw DEFLATE (RFC 1951, zlib `wbits=-15`) of canonical JSON: keys sorted, no spac
 5. Evidence (an alive message, the shared node store, an answer) updates fields only and never sets `added`,
    so a node the owner removed stays out when it is heard again. Only an owner's add (by key, or by adopting a
    discovered node) sets `added = now`.
+6. A name has a time that says whose it is: under 1000000000 the node gave it itself (1, one more each time it
+   changes), 1000000000 the owner gave it before the list had times, later the owner gave it then. A name the
+   owner cleared is `["", t]` with the time of the clearing. It stays in the list; the node's own name may stand
+   in for it on the screen, but is not written over it. The cases are `book.names` in `mcc3-vectors.json`.
 
 ### Writing
 
